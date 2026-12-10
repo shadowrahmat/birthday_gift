@@ -1,13 +1,13 @@
 /* ==========================================================================
-   তানিয়া পারভীন তামান্না — জন্মদিনের বিশেষ ওয়েবসাইট (script.js)
-   সম্পূর্ণ বাংলায় হৃদয়ছোঁয়া কনটেন্ট · লাইভ কাউন্টার · GSAP অ্যানিমেশন
+   তানিয়া পারভীন তামান্না — “আমাদের গল্পের বই” (script.js)
+   Romantic Scrollytelling · Golden Thread · Love-Note Deck · Filter Gallery & Lightbox
    ==========================================================================
 
    ✏️  নিচের CONFIG অংশে চাইলে যেকোনো লেখা বা নাম সহজেই পরিবর্তন করতে পারবেন:
    ========================================================================== */
 
 const CONFIG = {
-  // ✏️ স্ত্রীর পুরো নাম (হিরো সেকশন, টাইটেল ও ফুটারে দেখাবে)
+  // ✏️ স্ত্রীর পুরো নাম
   herName: "তানিয়া পারভীন তামান্না",
   herFirstLine: "তানিয়া পারভীন",
   herSecondLine: "তামান্না",
@@ -15,7 +15,7 @@ const CONFIG = {
   // ✏️ চিঠির নিচে আপনার নাম বা পরিচয়
   yourName: "তোমার জীবনসঙ্গী",
 
-  // ✏️ আমাদের পথচলার দুটি বিশেষ তারিখ (YYYY-MM-DD)
+  // ✏️ আমাদের গল্পের দুটি বিশেষ তারিখ (YYYY-MM-DD)
   milestones: {
     firstMet: "2025-09-04", // ৪ সেপ্টেম্বর, ২০২৫ (প্রথম দেখা)
     married: "2026-07-03",  // ৩ জুলাই, ২০২৬ (শুভ পরিণয়)
@@ -25,18 +25,29 @@ const CONFIG = {
   music: "music.mp3",
   musicVolume: 0.55,
 
+  // ✏️ “তোমাকে এত ভালোবাসার কয়েকটি ছোট্ট কারণ” — ইন্টারেক্টিভ কার্ড ডেক
+  loveNotes: [
+    "তোমার ওই একটি মায়াবী হাসিতেই আমার সারাদিনের সমস্ত ক্লান্তি এক নিমেষে মিলিয়ে যায়।",
+    "তোমার হাতের আলতো ছোঁয়ায় আমি পৃথিবীর সবচেয়ে নিরাপদ ও শান্ত আশ্রয়টি খুঁজে পাই।",
+    "তুমি পাশে থাকলে খুব সাধারণ একটি বিকেলও আমার কাছে রূপকথার মতো সুন্দর হয়ে ওঠে।",
+    "তোমার অসীম ধৈর্য, কোমল মন আর মমতা আমাকে প্রতিদিন আরও ভালো একজন মানুষ হতে শেখায়।",
+    "হাজারো মানুষের ভিড়েও আমার দুচোখ শুধু তোমাকেই খোঁজে—কারণ তুমিই আমার হৃদয়ের একমাত্র ঠিকানা।",
+    "৩ জুলাই ২০২৬-এ তোমাকে নিজের অর্ধাঙ্গিনী হিসেবে পাওয়া ছিল আমার জীবনের শ্রেষ্ঠতম আশীর্বাদ।",
+    "শুধু আজকের জন্মদিনে নয়—আমার জীবনের প্রতিটি নিঃশ্বাসে আমি ঠিক এভাবেই তোমাকে ভালোবেসে যাব।",
+  ],
+
   // ✏️ জন্মদিনের একান্ত চিঠি (প্রতিটি লাইন একেকটি অনুচ্ছেদ)
   letterGreeting: "আমার প্রাণের প্রিয় তানিয়া,",
   letter: [
-    "শুভ জন্মদিন, আমার জীবনের সবচেয়ে সুন্দর কবিতা। আজকের এই বিশেষ দিনটিতে তোমাকে কী বলে শুভেচ্ছা জানাব ভেবে পাচ্ছিলাম না — কারণ তোমার প্রতি আমার হৃদয়ের গভীর অনুভূতির কাছে পৃথিবীর সব শব্দই বড্ড ছোট মনে হয়।",
-    "৪ সেপ্টেম্বর ২০২৫ — যেদিন প্রথম আমাদের দেখা হয়েছিল, সেদিন থেকেই আমার নীরব পৃথিবীতে এক অদ্ভুত স্নিগ্ধ আলো নেমে এসেছিল। আর ৩ জুলাই ২০২৬-এ যেদিন তুমি লাল বেনারসিতে সেজে আমার জীবনসঙ্গী হয়ে আমার হাত ধরলে, সেদিন আমি অনুভব করেছি আমার জীবনের সবচেয়ে সুন্দর দোয়াটি আল্লাহ কবুল করেছেন।",
-    "তোমার ওই মায়াভরা হাসি, তোমার অসীম ধৈর্য, তোমার কোমল মমতা আর তোমার সান্নিধ্য আমার সমস্ত ক্লান্তির পর সবচেয়ে নিরাপদ আশ্রয়। তোমার পাশে বসে কাটানো একেকটি খুব সাধারণ মুহূর্তও আমার কাছে অমূল্য সম্পদ।",
-    "তোমার জন্মদিনে আল্লাহর কাছে একটাই প্রার্থনা — তিনি যেন তোমাকে সবসময় সুস্থ ও হাসিখুশি রাখেন, তোমার চোখের প্রতিটি স্বপ্ন পূরণ করেন, আর ইহকাল থেকে অনন্তকাল পর্যন্ত আমাকে তোমার হাতটি শক্ত করে ধরে রাখার তৌফিক দেন। অনেক অনেক ভালোবাসি তোমায়, আমার প্রিয়তমা।",
+    "শুভ জন্মদিন, আমার জীবনের সবচেয়ে সুন্দর কবিতা। আজকের এই বিশেষ দিনটিতে তোমাকে কী বলে শুভেচ্ছা জানাব ভেবে পাচ্ছিলাম না—কারণ তোমার প্রতি আমার হৃদয়ের গভীর অনুভূতির কাছে পৃথিবীর সব শব্দই বড্ড ছোট মনে হয়।",
+    "৪ সেপ্টেম্বর ২০২৫—যেদিন প্রথম আমাদের দেখা হয়েছিল, সেদিন থেকেই আমার নীরব পৃথিবীতে এক অদ্ভুত স্নিগ্ধ আলো নেমে এসেছিল। আর ৩ জুলাই ২০২৬-এ যেদিন তুমি লাল বেনারসিতে সেজে আমার জীবনসঙ্গী হয়ে আমার হাত ধরলে, সেদিন আমি অনুভব করেছি আমার জীবনের সবচেয়ে সুন্দর দোয়াটি আল্লাহ কবুল করেছেন।",
+    "তোমার ওই মায়াভরা হাসি, তোমার ধৈর্য, তোমার কোমল মমতা আর তোমার সান্নিধ্য আমার সমস্ত ক্লান্তির পর সবচেয়ে নিরাপদ আশ্রয়। তোমার পাশে বসে কাটানো একেকটি খুব সাধারণ মুহূর্তও আমার কাছে অমূল্য সম্পদ।",
+    "তোমার জন্মদিনে আল্লাহর কাছে একটাই প্রার্থনা—তিনি যেন তোমাকে সবসময় সুস্থ ও হাসিখুশি রাখেন, তোমার চোখের প্রতিটি স্বপ্ন পূরণ করেন, আর ইহকাল থেকে অনন্তকাল পর্যন্ত আমাকে তোমার হাতটি শক্ত করে ধরে রাখার তৌফিক দেন। অনেক অনেক ভালোবাসি তোমায়, আমার প্রিয়তমা।",
   ],
   letterSignOff: "চিরদিন শুধুই তোমার,",
 
-  // ✏️ স্মৃতির অ্যালবাম — asset/ ফোল্ডারের সব অপ্টিমাইজড WebP ছবি (< 230KB)
-  //    `featured: true` ছবিগুলো শুরুতে দেখাবে; "সবগুলো ১৭টি স্মৃতি দেখো" চাপলে বাকিগুলোও খুলবে।
+  // ✏️ স্মৃতির অ্যালবাম — asset/ ফোল্ডারের ১৭টি অপ্টিমাইজড WebP ছবি (< 230KB)
+  //    category: "wedding" (বিয়ের দিন) | "dates" (আমাদের ঘোরাঘুরি)
   memories: [
     {
       image: "asset/ChatGPT-Image-Jul-10-2026-06_43_19-PM.webp",
@@ -44,6 +55,7 @@ const CONFIG = {
       date: "৩ জুলাই, ২০২৬",
       note: "বিকেলের নরম আলোয় তোমার ওই লাজুক হাসিটা আমার হৃদয়ে চিরদিনের মতো আঁকা হয়ে আছে।",
       focal: "50% 52%",
+      category: "wedding",
       featured: true,
     },
     {
@@ -52,6 +64,7 @@ const CONFIG = {
       date: "৩ জুলাই, ২০২৬",
       note: "ঘোমটার আড়াল থেকে তোমাকে দেখার সেই নীরব মুহূর্তটিতে আমার পুরো পৃথিবী থমকে গিয়েছিল।",
       focal: "50% 38%",
+      category: "wedding",
       featured: true,
     },
     {
@@ -60,22 +73,25 @@ const CONFIG = {
       date: "৩ জুলাই, ২০২৬",
       note: "লাল বেনারসি আর সোনালি গয়নায় তোমাকে দেখে মনে হচ্ছিল আমার জীবনের সবচেয়ে সুন্দর স্বপ্নটি সত্যি হয়েছে।",
       focal: "50% 34%",
+      category: "wedding",
       featured: true,
     },
     {
       image: "asset/IMG-20260703-WA0309.webp",
       caption: "হাতে হাত রেখে পথচলা",
       date: "৩ জুলাই, ২০২৬",
-      note: "আমার হাতে তোমার মেহেদি রাঙা হাতের আলতো স্পর্শ — আমাদের নতুন জীবনের প্রথম কদম।",
+      note: "আমার হাতে তোমার মেহেদি রাঙা হাতের আলতো স্পর্শ—আমাদের নতুন জীবনের প্রথম কদম।",
       focal: "52% 38%",
+      category: "wedding",
       featured: true,
     },
     {
       image: "asset/IMG-20260704-WA0001.webp",
       caption: "রোদ্দুর মাখা প্রিয় প্রহর",
       date: "৪ জুলাই, ২০২৬",
-      note: "নতুন জীবনের প্রথম সোনালি বিকেল — যেখানে তুমি আর আমি মিলে হয়েছিলাম 'আমরা'।",
+      note: "নতুন জীবনের প্রথম সোনালি বিকেল—যেখানে তুমি আর আমি মিলে হয়েছিলাম 'আমরা'।",
       focal: "52% 35%",
+      category: "wedding",
       featured: true,
     },
     {
@@ -84,22 +100,25 @@ const CONFIG = {
       date: "১ আগস্ট, ২০২৬",
       note: "তুমি পাশে থাকলে খুব সাধারণ কোনো দুপুরও আমার কাছে উৎসবের মতো রঙিন মনে হয়।",
       focal: "50% 38%",
+      category: "dates",
       featured: true,
     },
     {
       image: "asset/IMG_20260926_150123.webp",
       caption: "ভালোবাসার নির্ভরতা",
       date: "২৬ সেপ্টেম্বর, ২০২৬",
-      note: "এভাবেই সারাজীবন আমার হাতটি ধরে রেখো — তোমার এই স্পর্শেই আমার সমস্ত প্রশান্তি।",
+      note: "এভাবেই সারাজীবন আমার হাতটি ধরে রেখো—তোমার এই স্পর্শেই আমার সমস্ত প্রশান্তি।",
       focal: "50% 46%",
+      category: "dates",
       featured: true,
     },
     {
       image: "asset/IMG_20261024_171223.webp",
       caption: "নদীর তীরে গোধূলি বেলা",
       date: "২৪ অক্টোবর, ২০২৬",
-      note: "শান্ত নদীর ঢেউ, মৃদু বাতাস আর পেছনে তোমার মায়াবী হাসি — এর চেয়ে সুন্দর বিকেল আর কী হতে পারে!",
+      note: "শান্ত নদীর ঢেউ, মৃদু বাতাস আর পেছনে তোমার মায়াবী হাসি—এর চেয়ে সুন্দর বিকেল আর কী হতে পারে!",
       focal: "50% 58%",
+      category: "dates",
       featured: true,
     },
     {
@@ -108,15 +127,16 @@ const CONFIG = {
       date: "২৪ অক্টোবর, ২০২৬",
       note: "ব্যস্ত পৃথিবী থেকে দূরে নদীর পাড়ে তোমার সাথে কাটানো এই নিরিবিলি সময়টুকু আমার ভীষণ প্রিয়।",
       focal: "50% 44%",
+      category: "dates",
       featured: true,
     },
-    // বাকি ৮টি স্মৃতি ("সবগুলো ১৭টি স্মৃতি দেখো" বাটনে চাপলে খুলবে)
     {
       image: "asset/IMG-20260711-WA0002.webp",
       caption: "ভালোবাসার মুগ্ধ চাহনি",
       date: "৩ জুলাই, ২০২৬",
       note: "তোমার চোখের ওই নির্মল হাসির দিকে তাকিয়ে আমি অনায়াসে পুরো একটি জীবন কাটিয়ে দিতে পারি।",
       focal: "50% 52%",
+      category: "wedding",
       featured: false,
     },
     {
@@ -125,6 +145,7 @@ const CONFIG = {
       date: "৩ জুলাই, ২০২৬",
       note: "জীবনের প্রতিটি বাঁকে ঠিক এভাবেই ছায়ার মতো একে অপরের পাশে দাঁড়িয়ে থাকব।",
       focal: "52% 38%",
+      category: "wedding",
       featured: false,
     },
     {
@@ -133,6 +154,7 @@ const CONFIG = {
       date: "৩ জুলাই, ২০২৬",
       note: "তোমাকে নিজের করে পাওয়ার আনন্দ সেদিন আমার মুখের হাসিতেই উপচে পড়ছিল।",
       focal: "52% 38%",
+      category: "wedding",
       featured: false,
     },
     {
@@ -141,6 +163,7 @@ const CONFIG = {
       date: "৩ জুলাই, ২০২৬",
       note: "দুটি মানুষ ও দুটি পরিবারের ভালোবাসায় গাঁথা আমাদের জীবনের শ্রেষ্ঠ দিনটির এক ফ্রেম।",
       focal: "52% 38%",
+      category: "wedding",
       featured: false,
     },
     {
@@ -149,14 +172,16 @@ const CONFIG = {
       date: "৩ জুলাই, ২০২৬",
       note: "মুখে কিছু না বললেও চোখের ভাষায় সেদিন আমরা হাজারো প্রতিশ্রুতি বিনিময় করেছিলাম।",
       focal: "52% 38%",
+      category: "wedding",
       featured: false,
     },
     {
       image: "asset/IMG-20260703-WA0317.webp",
       caption: "আজীবনের অঙ্গীকার",
       date: "৩ জুলাই, ২০২৬",
-      note: "সুখে-দুঃখে, রোদে-বৃষ্টিতে — এই হাত কখনোই ছেড়ে না যাওয়ার চিরন্তন ওয়াদা।",
+      note: "সুখে-দুঃখে, রোদে-বৃষ্টিতে—এই হাত কখনোই ছেড়ে না যাওয়ার চিরন্তন ওয়াদা।",
       focal: "52% 38%",
+      category: "wedding",
       featured: false,
     },
     {
@@ -165,6 +190,7 @@ const CONFIG = {
       date: "২৬ সেপ্টেম্বর, ২০২৬",
       note: "অফুরন্ত গল্প আর তোমার মিষ্টি উপস্থিতিতে সময় যে কখন পেরিয়ে যায় টেরই পাই না।",
       focal: "50% 42%",
+      category: "dates",
       featured: false,
     },
     {
@@ -173,6 +199,7 @@ const CONFIG = {
       date: "২৬ সেপ্টেম্বর, ২০২৬",
       note: "পৃথিবীর যে প্রান্তেই থাকি না কেন, তোমার হাতের এই বন্ধনই আমার আসল ঠিকানা।",
       focal: "50% 46%",
+      category: "dates",
       featured: false,
     },
   ],
@@ -190,18 +217,8 @@ const CONFETTI_COLORS = ["#BE123C", "#C59B27", "#F43F5E", "#FBCFE8", "#FFFFFF", 
 
 const BN_DIGITS = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
 const BN_MONTHS = [
-  "জানুয়ারি",
-  "ফেব্রুয়ারি",
-  "মার্চ",
-  "এপ্রিল",
-  "মে",
-  "জুন",
-  "জুলাই",
-  "আগস্ট",
-  "সেপ্টেম্বর",
-  "অক্টোবর",
-  "নভেম্বর",
-  "ডিসেম্বর",
+  "জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন",
+  "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর",
 ];
 
 function toBnDigits(input) {
@@ -209,10 +226,7 @@ function toBnDigits(input) {
 }
 
 function formatBnDate(date) {
-  const day = toBnDigits(date.getDate());
-  const month = BN_MONTHS[date.getMonth()];
-  const year = toBnDigits(date.getFullYear());
-  return `${day} ${month}, ${year}`;
+  return `${toBnDigits(date.getDate())} ${BN_MONTHS[date.getMonth()]}, ${toBnDigits(date.getFullYear())}`;
 }
 
 if (hasGSAP && window.ScrollTrigger) {
@@ -222,12 +236,16 @@ if (hasGSAP && window.ScrollTrigger) {
 document.addEventListener("DOMContentLoaded", () => {
   applyPersonalDetails();
   prepareAllTextSplits();
-  renderGallery();
   initDualCounters();
+  initLoveDeck();
+  renderGallery();
+  initLightbox();
   initCake();
   initLetter();
   initPetals();
   initMusic();
+  initChapterNav();
+  initStoryTimeline();
   initScrollAnimations();
   initPreloader();
 
@@ -249,7 +267,7 @@ function applyPersonalDetails() {
 
   const heroHeading = $("#hero-name");
   if (heroHeading) heroHeading.setAttribute("aria-label", CONFIG.herName);
-  document.title = `শুভ জন্মদিন, ${CONFIG.herName} 💝`;
+  document.title = `শুভ জন্মদিন, ${CONFIG.herName} 💝 — আমাদের গল্পের বই`;
 }
 
 /* --------------------------------------------------------------------------
@@ -309,7 +327,7 @@ function prepareAllTextSplits() {
 }
 
 /* --------------------------------------------------------------------------
-   3. Pre-loader & Classy Hero Reveal
+   3. Pre-loader & Editorial Arch Hero Reveal
    -------------------------------------------------------------------------- */
 function initPreloader() {
   const preloader = $("#preloader");
@@ -317,9 +335,10 @@ function initPreloader() {
   let opened = false;
 
   if (hasGSAP && !reduceMotion) {
+    gsap.set(".hero-arch-wrap", { opacity: 0, y: 24, scale: 0.95 });
     gsap.set("#hero-name .word-inner", { yPercent: 118, opacity: 0 });
     gsap.set(".hero-rule", { scaleX: 0, opacity: 0 });
-    gsap.set([".hero-eyebrow", ".hero-sub", ".hero-note", ".hero-dates", ".scroll-indicator"], {
+    gsap.set([".hero-eyebrow", ".hero-prologue", ".hero-note", ".hero-dates", ".scroll-indicator"], {
       opacity: 0,
       y: 16,
     });
@@ -333,6 +352,7 @@ function initPreloader() {
     if (!hasGSAP || reduceMotion) {
       preloader.remove();
       document.body.classList.remove("is-locked");
+      $("#chapter-nav").classList.add("is-visible");
       showMusicToggle();
       return;
     }
@@ -349,6 +369,7 @@ function initPreloader() {
       .to(preloader, { opacity: 0, duration: 0.65, ease: "power2.out" }, "-=0.35")
       .add(() => {
         document.body.classList.remove("is-locked");
+        $("#chapter-nav").classList.add("is-visible");
         ScrollTrigger.refresh();
         playHeroIntro();
         showMusicToggle();
@@ -363,28 +384,302 @@ function playHeroIntro() {
   if (!hasGSAP || reduceMotion) return;
 
   gsap.timeline({ defaults: { ease: "power3.out" } })
-    .to(".hero-eyebrow", { opacity: 1, y: 0, duration: 0.85 })
+    .to(".hero-arch-wrap", { opacity: 1, y: 0, scale: 1, duration: 1.05 })
+    .to(".hero-eyebrow", { opacity: 1, y: 0, duration: 0.8 }, "-=0.75")
     .to(
       "#hero-name .word-inner",
       {
         yPercent: 0,
         opacity: 1,
-        duration: 1.1,
+        duration: 1.05,
         stagger: 0.14,
         ease: "power4.out",
       },
-      "-=0.45"
+      "-=0.55"
     )
-    .to(".hero-rule", { scaleX: 1, opacity: 1, duration: 0.9, ease: "power3.inOut" }, "-=0.65")
-    .to(".hero-sub", { opacity: 1, y: 0, duration: 0.9 }, "-=0.55")
-    .to(".hero-note", { opacity: 1, y: 0, duration: 0.9 }, "-=0.65")
-    .to(".hero-dates", { opacity: 1, y: 0, duration: 0.8 }, "-=0.65")
-    .to(".scroll-indicator", { opacity: 1, y: 0, duration: 0.8 }, "-=0.5")
+    .to(".hero-rule", { scaleX: 1, opacity: 1, duration: 0.85, ease: "power3.inOut" }, "-=0.65")
+    .to(".hero-prologue", { opacity: 1, y: 0, duration: 0.85 }, "-=0.55")
+    .to(".hero-note", { opacity: 1, y: 0, duration: 0.85 }, "-=0.6")
+    .to(".hero-dates", { opacity: 1, y: 0, duration: 0.75 }, "-=0.6")
+    .to(".scroll-indicator", { opacity: 1, y: 0, duration: 0.75 }, "-=0.45")
     .add(() => celebrate("soft"), 1.0);
 }
 
 /* --------------------------------------------------------------------------
-   4. Our Journey — Dual Live Milestone Counters (in Bangla Numerals)
+   4. Floating Chapter Nav & Reading Progress Ribbon
+   -------------------------------------------------------------------------- */
+function initChapterNav() {
+  const progressEl = $("#scroll-progress");
+  const pills = $$(".chapter-pill");
+  const sections = $$("[data-chapter-section]");
+
+  const setActive = (key) => {
+    pills.forEach((p) => {
+      const match = p.dataset.chapter === key;
+      p.classList.toggle("is-active", match);
+    });
+  };
+
+  if (hasGSAP && window.ScrollTrigger) {
+    gsap.to(progressEl, {
+      scaleX: 1,
+      ease: "none",
+      scrollTrigger: {
+        trigger: document.body,
+        start: "top top",
+        end: "bottom bottom",
+        scrub: 0.2,
+      },
+    });
+
+    sections.forEach((sec) => {
+      const key = sec.dataset.chapterSection;
+      ScrollTrigger.create({
+        trigger: sec,
+        start: "top 48%",
+        end: "bottom 48%",
+        onEnter: () => setActive(key),
+        onEnterBack: () => setActive(key),
+      });
+    });
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. Modern Scrollytelling Chapter 1 (#story) — Thread Orb, Scrubbed Cards & Word Illumination
+   -------------------------------------------------------------------------- */
+function splitScrollLitWords(el) {
+  if (!el || el.dataset.litReady === "true") return [];
+  const plain = el.textContent.replace(/\s+/g, " ").trim();
+  if (!plain) return [];
+  el.setAttribute("aria-label", plain);
+  el.dataset.litReady = "true";
+
+  const frag = document.createDocumentFragment();
+  el.textContent.split(/(\s+)/).forEach((part) => {
+    if (!part) return;
+    if (/^\s+$/.test(part)) {
+      frag.appendChild(document.createTextNode(part));
+    } else {
+      const span = document.createElement("span");
+      span.className = "lit-word";
+      span.setAttribute("aria-hidden", "true");
+      span.textContent = part;
+      frag.appendChild(span);
+    }
+  });
+  el.innerHTML = "";
+  el.appendChild(frag);
+  return $$(".lit-word", el);
+}
+
+function initStoryTimeline() {
+  // Interactive Lightbox triggers on Triptych & Vignette cards inside Chapter 1
+  $$("[data-open-memory]").forEach((el) => {
+    const idx = Number(el.dataset.openMemory);
+    if (Number.isNaN(idx)) return;
+    el.addEventListener("click", () => openLightboxForMemory(idx));
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openLightboxForMemory(idx);
+      }
+    });
+  });
+
+  // Prepare scroll-illuminated quotes (fallback to full opacity if reduced motion / no GSAP)
+  const litQuotes = $$("[data-scroll-lit]");
+  if (!hasGSAP || !window.ScrollTrigger || reduceMotion) {
+    litQuotes.forEach((q) => (q.style.opacity = "1"));
+    return;
+  }
+
+  const timeline = $("#story-timeline");
+  const track = $(".story-thread-track", timeline);
+  const threadFill = $("#story-thread-fill");
+  const threadOrb = $("#story-thread-orb");
+  const nodes = $$(".story-node", timeline);
+  const acts = $$("[data-story-act]", timeline);
+  const chips = $$("[data-act-chip]");
+
+  // A. Golden Destiny Thread + Traveling Glowing Spark Orb (synchronized scrub)
+  if (timeline && track && threadFill) {
+    const threadTl = gsap.timeline({
+      scrollTrigger: {
+        trigger: timeline,
+        start: "top 64%",
+        end: "bottom 68%",
+        scrub: 0.45,
+        invalidateOnRefresh: true,
+      },
+    });
+    threadTl.fromTo(threadFill, { scaleY: 0 }, { scaleY: 1, ease: "none" }, 0);
+    if (threadOrb) {
+      threadTl.fromTo(
+        threadOrb,
+        { y: 0 },
+        { y: () => track.offsetHeight, ease: "none" },
+        0
+      );
+    }
+  }
+
+  // B. Light up numbered milestone nodes (০১, ০২, ০৩) as the spark passes them
+  nodes.forEach((node) => {
+    ScrollTrigger.create({
+      trigger: node,
+      start: "top 66%",
+      onEnter: () => node.classList.add("is-lit"),
+      onLeaveBack: () => node.classList.remove("is-lit"),
+    });
+  });
+
+  // C. Episode Switcher Chips + Active Bento Card Focus + Scrubbed 3D Depth Entrance
+  const setActChip = (actKey) => {
+    chips.forEach((c) => c.classList.toggle("is-current", c.dataset.actChip === actKey));
+  };
+
+  acts.forEach((act) => {
+    const key = act.dataset.storyAct;
+    ScrollTrigger.create({
+      trigger: act,
+      start: "top 62%",
+      end: "bottom 42%",
+      onEnter: () => {
+        act.classList.add("is-in-focus");
+        setActChip(key);
+      },
+      onEnterBack: () => {
+        act.classList.add("is-in-focus");
+        setActChip(key);
+      },
+      onLeave: () => act.classList.remove("is-in-focus"),
+      onLeaveBack: () => act.classList.remove("is-in-focus"),
+    });
+
+    // Smooth scroll-scrubbed scale & depth glide on each Bento card & diary panel
+    const panels = $$(".story-card--modern, .story-side-quote--modern", act);
+    panels.forEach((panel, idx) => {
+      gsap.fromTo(
+        panel,
+        { opacity: 0.18, y: 46, scale: 0.96 },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          ease: "power2.out",
+          force3D: true,
+          scrollTrigger: {
+            trigger: panel,
+            start: `top ${94 - idx * 3}%`,
+            end: "top 58%",
+            scrub: 0.55,
+          },
+        }
+      );
+    });
+  });
+
+  // D. Scroll-Illuminated Diary Quotes (Word-by-Word Progressive Ink Reveal)
+  litQuotes.forEach((quoteEl) => {
+    const words = splitScrollLitWords(quoteEl);
+    if (!words.length) return;
+    gsap.fromTo(
+      words,
+      { opacity: 0.2 },
+      {
+        opacity: 1,
+        stagger: 0.08,
+        ease: "none",
+        scrollTrigger: {
+          trigger: quoteEl,
+          start: "top 86%",
+          end: "top 44%",
+          scrub: 0.45,
+        },
+      }
+    );
+  });
+
+  // E. Rotating Celestial Destiny Rings in Act 1
+  const rings = $(".destiny-rings");
+  if (rings) {
+    gsap.fromTo(
+      rings,
+      { rotation: 0 },
+      {
+        rotation: 140,
+        ease: "none",
+        scrollTrigger: {
+          trigger: "#act-met",
+          start: "top bottom",
+          end: "bottom top",
+          scrub: 0.8,
+        },
+      }
+    );
+  }
+
+  // F. Scroll-Scrubbed 3D Bridal Photo Triptych Fan-Out in Act 2
+  const triptych = $("#bridal-triptych");
+  if (triptych) {
+    const leftCard = $(".triptych-left", triptych);
+    const centerCard = $(".triptych-center", triptych);
+    const rightCard = $(".triptych-right", triptych);
+
+    const spread = () => (window.innerWidth < 480 ? 58 : 84);
+
+    gsap.timeline({
+      scrollTrigger: {
+        trigger: triptych,
+        start: "top 90%",
+        end: "top 38%",
+        scrub: 0.65,
+        invalidateOnRefresh: true,
+      },
+    })
+      .fromTo(
+        centerCard,
+        { y: 26, scale: 0.92, opacity: 0.5 },
+        { y: -10, scale: 1.05, opacity: 1, ease: "power2.out" },
+        0
+      )
+      .fromTo(
+        leftCard,
+        { x: 0, y: 24, rotate: 0, scale: 0.9, opacity: 0.35 },
+        { x: () => -spread(), y: 10, rotate: -12, scale: 1, opacity: 1, ease: "power2.out" },
+        0.05
+      )
+      .fromTo(
+        rightCard,
+        { x: 0, y: 24, rotate: 0, scale: 0.9, opacity: 0.35 },
+        { x: () => spread(), y: 10, rotate: 12, scale: 1, opacity: 1, ease: "power2.out" },
+        0.08
+      );
+  }
+
+  // G. Cinema Window-Parallax on Act 3 Newlywed Scene Photos
+  $$(".vignette-parallax-img").forEach((img) => {
+    gsap.fromTo(
+      img,
+      { yPercent: -8 },
+      {
+        yPercent: 8,
+        ease: "none",
+        force3D: true,
+        scrollTrigger: {
+          trigger: img.closest(".vignette-card") || img,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: 0.5,
+        },
+      }
+    );
+  });
+}
+
+/* --------------------------------------------------------------------------
+   6. Dual Live Milestone Counters (Bangla Numerals)
    -------------------------------------------------------------------------- */
 function parseLocalDate(isoStr) {
   const [y, m, d] = isoStr.split("-").map(Number);
@@ -479,7 +774,348 @@ function initDualCounters() {
 }
 
 /* --------------------------------------------------------------------------
-   5. Background Music & Floating Toggle
+   7. Interactive Stacked Love-Note Deck (“তুমি আমার কাছে কী?”)
+   -------------------------------------------------------------------------- */
+function initLoveDeck() {
+  const stage = $("#love-deck");
+  const nextBtn = $("#next-note-btn");
+  if (!stage || !CONFIG.loveNotes || !CONFIG.loveNotes.length) return;
+
+  const notes = CONFIG.loveNotes;
+  const totalBn = toBnDigits(notes.length);
+  let activeIndex = 0;
+  let animating = false;
+
+  const cards = notes.map((text, idx) => {
+    const card = document.createElement("article");
+    card.className = "love-note-card";
+    card.setAttribute("role", "button");
+    card.setAttribute("tabindex", idx === 0 ? "0" : "-1");
+    card.innerHTML = `
+      <span class="love-note-num">✦ মনের কথা ${toBnDigits(idx + 1)} / ${totalBn} ✦</span>
+      <p class="love-note-text">“${text}”</p>
+      <span class="love-note-hint">পরের কথাটি দেখতে ছুঁয়ে দাও ↻</span>
+    `;
+    stage.appendChild(card);
+    return card;
+  });
+
+  const layoutStack = (animate = false) => {
+    const count = cards.length;
+    cards.forEach((card, i) => {
+      const offset = (i - activeIndex + count) % count;
+      card.setAttribute("tabindex", offset === 0 ? "0" : "-1");
+
+      if (offset <= 2) {
+        const props = {
+          zIndex: 10 - offset,
+          y: offset * 11,
+          scale: 1 - offset * 0.045,
+          rotation: offset === 1 ? -1.4 : offset === 2 ? 1.4 : 0,
+          opacity: 1 - offset * 0.16,
+          x: 0,
+          pointerEvents: offset === 0 ? "auto" : "none",
+        };
+        if (animate && hasGSAP && !reduceMotion) {
+          gsap.to(card, { ...props, duration: 0.55, ease: "power3.out" });
+        } else if (hasGSAP) {
+          gsap.set(card, props);
+        } else {
+          Object.assign(card.style, {
+            zIndex: String(props.zIndex),
+            opacity: String(props.opacity),
+            transform: `translateY(${props.y}px) scale(${props.scale})`,
+          });
+        }
+      } else {
+        const hiddenProps = {
+          zIndex: 1,
+          y: 26,
+          scale: 0.88,
+          rotation: 0,
+          opacity: 0,
+          x: 0,
+          pointerEvents: "none",
+        };
+        if (hasGSAP) gsap.set(card, hiddenProps);
+        else card.style.opacity = "0";
+      }
+    });
+  };
+
+  const advance = () => {
+    if (animating) return;
+    const currentCard = cards[activeIndex];
+    activeIndex = (activeIndex + 1) % cards.length;
+
+    if (!hasGSAP || reduceMotion) {
+      layoutStack(false);
+      return;
+    }
+
+    animating = true;
+    gsap.to(currentCard, {
+      x: 110,
+      y: -14,
+      rotation: 9,
+      opacity: 0,
+      duration: 0.42,
+      ease: "power2.in",
+      onComplete: () => {
+        animating = false;
+        layoutStack(true);
+      },
+    });
+    // Promote underlying cards immediately for tactile responsiveness
+    cards.forEach((c, idx) => {
+      if (c === currentCard) return;
+      const offset = (idx - activeIndex + cards.length) % cards.length;
+      if (offset <= 2) {
+        gsap.to(c, {
+          zIndex: 10 - offset,
+          y: offset * 11,
+          scale: 1 - offset * 0.045,
+          rotation: offset === 1 ? -1.4 : offset === 2 ? 1.4 : 0,
+          opacity: 1 - offset * 0.16,
+          pointerEvents: offset === 0 ? "auto" : "none",
+          duration: 0.52,
+          ease: "power3.out",
+        });
+      }
+    });
+  };
+
+  cards.forEach((card) => {
+    card.addEventListener("click", advance);
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        advance();
+      }
+    });
+  });
+
+  if (nextBtn) nextBtn.addEventListener("click", advance);
+  layoutStack(false);
+}
+
+/* --------------------------------------------------------------------------
+   8. Polaroid Gallery + Category Filters + Fullscreen Lightbox
+   -------------------------------------------------------------------------- */
+let currentVisibleIndices = [];
+let activeLightboxPos = 0;
+
+function placeholderImage(i) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+    <rect width="400" height="500" fill="#FDF0F3"/>
+    <text x="200" y="255" text-anchor="middle" font-family="serif" font-size="18" fill="#BE123C" opacity=".6">স্মৃতি #${toBnDigits(i + 1)}</text>
+  </svg>`;
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+}
+
+function createPolaroidCard(m, i, tilts) {
+  const wrap = document.createElement("div");
+  wrap.className = `polaroid-wrap${m.featured === false ? " hidden" : ""}`;
+  wrap.dataset.index = String(i);
+  wrap.dataset.category = m.category || "all";
+  wrap.dataset.featured = String(m.featured !== false);
+
+  wrap.innerHTML = `
+    <div class="polaroid" role="button" tabindex="0" aria-pressed="false"
+         aria-label="${m.caption} (${m.date}) — উল্টে দেখতে ছুঁয়ে দাও" style="--tilt:${tilts[i % tilts.length]}">
+      <div class="flip-inner">
+        <div class="flip-face flip-front">
+          <div class="photo">
+            <img alt="${m.caption} — ${m.date}" width="800" height="1000" loading="lazy" decoding="async"
+                 style="object-position:${m.focal || "50% 42%"}" />
+            <button type="button" class="zoom-btn" aria-label="পুরো ছবিটি বড় করে দেখো" title="পূর্ণ ছবি দেখো">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <polyline points="9 21 3 21 3 15"></polyline>
+                <line x1="21" y1="3" x2="14" y2="10"></line>
+                <line x1="3" y1="21" x2="10" y2="14"></line>
+              </svg>
+            </button>
+          </div>
+          <div class="meta">
+            <p class="caption">${m.caption}</p>
+            <p class="subdate">${m.date}</p>
+          </div>
+        </div>
+        <div class="flip-face flip-back">
+          <span class="back-ornament" aria-hidden="true">✦</span>
+          <p class="back-date">${m.date}</p>
+          <p class="back-title">${m.caption}</p>
+          <p class="back-note">“${m.note}”</p>
+          <span class="back-hint">ছবিতে ফিরতে আবার ছুঁয়ে দাও</span>
+        </div>
+      </div>
+    </div>`;
+
+  const img = $("img", wrap);
+  img.addEventListener("error", () => (img.src = placeholderImage(i)), { once: true });
+  img.src = m.image;
+
+  const card = $(".polaroid", wrap);
+  const flip = () => {
+    const flipped = card.classList.toggle("is-flipped");
+    card.setAttribute("aria-pressed", String(flipped));
+  };
+  card.addEventListener("click", flip);
+  card.addEventListener("keydown", (e) => {
+    if (e.target.closest(".zoom-btn")) return;
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      flip();
+    }
+  });
+
+  const zoomBtn = $(".zoom-btn", wrap);
+  zoomBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    openLightboxForMemory(i);
+  });
+
+  return wrap;
+}
+
+function updateVisibleIndices() {
+  currentVisibleIndices = $$("#gallery .polaroid-wrap:not(.hidden)").map((el) =>
+    Number(el.dataset.index)
+  );
+}
+
+function renderGallery() {
+  const gallery = $("#gallery");
+  const filterTabs = $$("#gallery-filters .filter-tab");
+  const tilts = ["-1.4deg", "1.1deg", "-0.8deg", "1.3deg", "-1.1deg", "0.9deg"];
+
+  CONFIG.memories.forEach((m, i) => {
+    gallery.appendChild(createPolaroidCard(m, i, tilts));
+  });
+
+  // Set exact Bengali counts on filter tabs
+  const counts = {
+    featured: CONFIG.memories.filter((m) => m.featured !== false).length,
+    all: CONFIG.memories.length,
+    wedding: CONFIG.memories.filter((m) => m.category === "wedding").length,
+    dates: CONFIG.memories.filter((m) => m.category === "dates").length,
+  };
+  const labels = {
+    featured: `সেরা মুহূর্ত (${toBnDigits(counts.featured)})`,
+    all: `সব স্মৃতি (${toBnDigits(counts.all)})`,
+    wedding: `বিয়ের দিন (${toBnDigits(counts.wedding)})`,
+    dates: `আমাদের ঘোরাঘুরি (${toBnDigits(counts.dates)})`,
+  };
+  filterTabs.forEach((tab) => {
+    const key = tab.dataset.filter;
+    if (labels[key]) tab.textContent = labels[key];
+  });
+
+  updateVisibleIndices();
+
+  filterTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const filter = tab.dataset.filter;
+      filterTabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-selected", String(active));
+      });
+
+      const cards = $$(".polaroid-wrap", gallery);
+      const shown = [];
+      cards.forEach((wrap) => {
+        $(".polaroid", wrap).classList.remove("is-flipped");
+        const match =
+          filter === "all" ||
+          (filter === "featured" && wrap.dataset.featured === "true") ||
+          wrap.dataset.category === filter;
+        wrap.classList.toggle("hidden", !match);
+        if (match) shown.push(wrap);
+      });
+
+      updateVisibleIndices();
+
+      if (hasGSAP && !reduceMotion) {
+        gsap.fromTo(
+          shown,
+          { opacity: 0, y: 26 },
+          { opacity: 1, y: 0, duration: 0.65, stagger: 0.06, ease: "power3.out", overwrite: "auto" }
+        );
+        ScrollTrigger.refresh();
+      }
+    });
+  });
+}
+
+function openLightboxForMemory(memIdx) {
+  const modal = $("#lightbox");
+  if (!modal) return;
+  if (!currentVisibleIndices.includes(memIdx)) {
+    currentVisibleIndices = CONFIG.memories.map((_, idx) => idx);
+  }
+  activeLightboxPos = Math.max(0, currentVisibleIndices.indexOf(memIdx));
+  renderLightboxSlide();
+  modal.classList.remove("hidden");
+  document.body.classList.add("lightbox-open");
+
+  if (hasGSAP && !reduceMotion) {
+    gsap.fromTo(".lightbox-panel", { opacity: 0, scale: 0.94, y: 14 }, { opacity: 1, scale: 1, y: 0, duration: 0.35, ease: "power3.out" });
+  }
+}
+
+function renderLightboxSlide() {
+  const memIdx = currentVisibleIndices[activeLightboxPos] ?? 0;
+  const m = CONFIG.memories[memIdx];
+  if (!m) return;
+
+  const img = $("#lightbox-img");
+  img.src = m.image;
+  img.alt = `${m.caption} — ${m.date}`;
+  $("#lightbox-date").textContent = m.date;
+  $("#lightbox-title").textContent = m.caption;
+  $("#lightbox-note").textContent = `“${m.note}”`;
+  $("#lightbox-counter").textContent = `${toBnDigits(activeLightboxPos + 1)} / ${toBnDigits(currentVisibleIndices.length)}`;
+}
+
+function initLightbox() {
+  const modal = $("#lightbox");
+  const closeBtn = $("#lightbox-close");
+  const prevBtn = $("#lightbox-prev");
+  const nextBtn = $("#lightbox-next");
+  if (!modal) return;
+
+  const close = () => {
+    modal.classList.add("hidden");
+    document.body.classList.remove("lightbox-open");
+  };
+
+  const step = (dir) => {
+    if (!currentVisibleIndices.length) return;
+    activeLightboxPos =
+      (activeLightboxPos + dir + currentVisibleIndices.length) % currentVisibleIndices.length;
+    renderLightboxSlide();
+  };
+
+  closeBtn.addEventListener("click", close);
+  prevBtn.addEventListener("click", () => step(-1));
+  nextBtn.addEventListener("click", () => step(1));
+
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) close();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (modal.classList.contains("hidden")) return;
+    if (e.key === "Escape") close();
+    else if (e.key === "ArrowLeft") step(-1);
+    else if (e.key === "ArrowRight") step(1);
+  });
+}
+
+/* --------------------------------------------------------------------------
+   9. Background Music & Floating Toggle
    -------------------------------------------------------------------------- */
 const audio = () => $("#bg-music");
 let resumeOnVisible = false;
@@ -491,13 +1127,11 @@ function initMusic() {
 
   a.addEventListener("error", () => {
     btn.title = `ব্যাকগ্রাউন্ড মিউজিকের জন্য প্রজেক্ট ফোল্ডারে "${CONFIG.music}" রাখুন`;
-    console.info(`ব্যাকগ্রাউন্ড মিউজিক চালাতে "${CONFIG.music}" ফাইলটি যুক্ত করুন।`);
   });
 
   btn.addEventListener("click", () => {
-    if (a.paused) {
-      startMusic(1);
-    } else {
+    if (a.paused) startMusic(1);
+    else {
       a.pause();
       setPlaying(false);
     }
@@ -548,7 +1182,7 @@ function showMusicToggle() {
 }
 
 /* --------------------------------------------------------------------------
-   6. Confetti Celebration Effects
+   10. Confetti Celebration Effects
    -------------------------------------------------------------------------- */
 let heartShape = null;
 function getHeartShape() {
@@ -611,9 +1245,10 @@ function celebrate(type = "big") {
 }
 
 /* --------------------------------------------------------------------------
-   7. Interactive Virtual Birthday Cake
+   11. Warm Candlelight Birthday Cake Climax
    -------------------------------------------------------------------------- */
 function initCake() {
+  const section = $("#cake");
   const cake = $("#cake-btn");
   const prompt = $("#cake-prompt");
   const wish = $("#wish-message");
@@ -629,6 +1264,7 @@ function initCake() {
     if (blown) return;
     blown = true;
     cake.classList.add("is-out");
+    section.classList.add("is-wish-granted");
     cake.setAttribute("aria-label", "মোমবাতি নেভানো হয়েছে");
     if (navigator.vibrate) navigator.vibrate(40);
 
@@ -680,6 +1316,7 @@ function initCake() {
   });
 
   $("#relight-btn").addEventListener("click", () => {
+    section.classList.remove("is-wish-granted");
     if (!hasGSAP || reduceMotion) {
       wish.classList.add("hidden");
       flames.forEach((f) => (f.style.opacity = "1"));
@@ -715,105 +1352,7 @@ function initCake() {
 }
 
 /* --------------------------------------------------------------------------
-   8. 3D Flip Polaroid Memory Gallery (Optimized WebP from asset/)
-   -------------------------------------------------------------------------- */
-function placeholderImage(i) {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
-    <rect width="400" height="500" fill="#FDF0F3"/>
-    <text x="200" y="255" text-anchor="middle" font-family="serif" font-size="18" fill="#BE123C" opacity=".6">স্মৃতি #${toBnDigits(i + 1)}</text>
-  </svg>`;
-  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
-}
-
-function createPolaroidCard(m, i, tilts) {
-  const wrap = document.createElement("div");
-  wrap.className = `polaroid-wrap${m.featured === false ? " is-extra hidden" : ""}`;
-  wrap.innerHTML = `
-    <div class="polaroid" role="button" tabindex="0" aria-pressed="false"
-         aria-label="${m.caption} (${m.date}) — উল্টে দেখতে ছুঁয়ে দাও" style="--tilt:${tilts[i % tilts.length]}">
-      <div class="flip-inner">
-        <div class="flip-face flip-front">
-          <div class="photo">
-            <img alt="${m.caption} — ${m.date}" width="800" height="1000" loading="lazy" decoding="async"
-                 style="object-position:${m.focal || "50% 42%"}" />
-          </div>
-          <div class="meta">
-            <p class="caption">${m.caption}</p>
-            <p class="subdate">${m.date}</p>
-          </div>
-        </div>
-        <div class="flip-face flip-back">
-          <span class="back-ornament" aria-hidden="true">✦</span>
-          <p class="back-date">${m.date}</p>
-          <p class="back-title">${m.caption}</p>
-          <p class="back-note">“${m.note}”</p>
-          <span class="back-hint">ছবিতে ফিরতে আবার ছুঁয়ে দাও</span>
-        </div>
-      </div>
-    </div>`;
-
-  const img = $("img", wrap);
-  img.addEventListener("error", () => (img.src = placeholderImage(i)), { once: true });
-  img.src = m.image;
-
-  const card = $(".polaroid", wrap);
-  const flip = () => {
-    const flipped = card.classList.toggle("is-flipped");
-    card.setAttribute("aria-pressed", String(flipped));
-  };
-  card.addEventListener("click", flip);
-  card.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      flip();
-    }
-  });
-
-  return wrap;
-}
-
-function renderGallery() {
-  const gallery = $("#gallery");
-  const toggleBtn = $("#toggle-all-memories");
-  const tilts = ["-1.4deg", "1.1deg", "-0.8deg", "1.3deg", "-1.1deg", "0.9deg"];
-
-  CONFIG.memories.forEach((m, i) => {
-    gallery.appendChild(createPolaroidCard(m, i, tilts));
-  });
-
-  const extras = $$(".polaroid-wrap.is-extra", gallery);
-  if (extras.length > 0 && toggleBtn) {
-    const totalBn = toBnDigits(CONFIG.memories.length);
-    toggleBtn.textContent = `সবগুলো ${totalBn}টি স্মৃতি দেখো`;
-    toggleBtn.classList.remove("hidden");
-
-    let expanded = false;
-    toggleBtn.addEventListener("click", () => {
-      expanded = !expanded;
-      toggleBtn.setAttribute("aria-expanded", String(expanded));
-      toggleBtn.textContent = expanded ? "নির্বাচিত স্মৃতিগুলো দেখো" : `সবগুলো ${totalBn}টি স্মৃতি দেখো`;
-
-      if (expanded) {
-        extras.forEach((el) => el.classList.remove("hidden"));
-        if (hasGSAP && !reduceMotion) {
-          gsap.fromTo(
-            extras,
-            { opacity: 0, y: 36 },
-            { opacity: 1, y: 0, duration: 0.85, stagger: 0.08, ease: "power3.out" }
-          );
-          ScrollTrigger.refresh();
-        }
-      } else {
-        extras.forEach((el) => el.classList.add("hidden"));
-        if (hasGSAP) ScrollTrigger.refresh();
-        $("#memories").scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-    });
-  }
-}
-
-/* --------------------------------------------------------------------------
-   9. Interactive Love Letter (Digital Envelope + Bangla Typewriter)
+   12. Interactive Love Letter (Digital Envelope + Bangla Typewriter)
    -------------------------------------------------------------------------- */
 function initLetter() {
   const scene = $("#envelope-scene");
@@ -936,7 +1475,6 @@ function typeWriter(el, text, onDone) {
     if (i >= text.length) return complete();
     const ch = text[i - 1];
     let delay = 20 + Math.random() * 18;
-    // Pause gently on Bengali dari (।) as well as punctuation
     if ("।.!?".includes(ch)) delay = 330;
     else if (",;—".includes(ch)) delay = 145;
     else if (ch === "\n") delay = 210;
@@ -947,7 +1485,7 @@ function typeWriter(el, text, onDone) {
 }
 
 /* --------------------------------------------------------------------------
-   10. Subtle Falling Rose Petals (Pre-rendered Offscreen Sprites, 60fps)
+   13. Subtle Falling Rose Petals (Pre-rendered Offscreen Sprites, 60fps)
    -------------------------------------------------------------------------- */
 function initPetals() {
   const canvas = $("#petals");
@@ -1058,12 +1596,12 @@ function initPetals() {
 }
 
 /* --------------------------------------------------------------------------
-   11. GSAP + ScrollTrigger — Word-by-Word Text Splits, Staggered Reveals & Parallax
+   14. GSAP + ScrollTrigger — Word-by-Word Text Splits, Staggered Reveals & Parallax
    -------------------------------------------------------------------------- */
 function initScrollAnimations() {
   if (!hasGSAP || !window.ScrollTrigger || reduceMotion) return;
 
-  // A. Masked Word-by-Word Reveal on Headings, Quotes & Milestone Titles
+  // A. Masked Word-by-Word Reveal on Headings & Story Act Titles
   $$('[data-split="words"]').forEach((el) => {
     const words = $$(".word-inner", el);
     if (!words.length) return;
@@ -1085,7 +1623,7 @@ function initScrollAnimations() {
     );
   });
 
-  // B. Eyebrows, Descriptions & Subtle UI Text
+  // B. Eyebrows, Descriptions & Filter Tabs
   $$(".reveal-fade").forEach((el) => {
     gsap.fromTo(
       el,
@@ -1104,7 +1642,7 @@ function initScrollAnimations() {
     );
   });
 
-  // C. Editorial Cards (Dual Milestones, Cake Card, Envelope Scene)
+  // C. Story Cards, Love Deck, Cake Card, Envelope & Promise Card
   ScrollTrigger.batch(".reveal-card", {
     start: "top 88%",
     once: true,
@@ -1135,16 +1673,16 @@ function initScrollAnimations() {
         opacity: 1,
         y: 0,
         duration: 0.9,
-        stagger: 0.11,
+        stagger: 0.1,
         ease: "power3.out",
         overwrite: "auto",
       });
     },
   });
 
-  // E. Subtle GPU-only Parallax Motion on Accents & Feature Cards
+  // E. Subtle GPU-only Parallax Motion
   $$("[data-parallax]").forEach((el) => {
-    const amount = Number(el.dataset.parallax) || -16;
+    const amount = Number(el.dataset.parallax) || -14;
     gsap.fromTo(
       el,
       { y: -amount },
