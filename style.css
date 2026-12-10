@@ -1,0 +1,973 @@
+/* ==========================================================================
+   তানিয়া পারভীন তামান্না — জন্মদিনের বিশেষ উপহার (Modern Classic Bangla Stylesheet)
+   Typography: 'Noto Serif Bengali' / 'Tiro Bangla' (Classic Serif)
+               + 'Hind Siliguri' (Clean Modern UI & Body)
+   Palette: Soft Ivory Blush #FFF7F8 · Porcelain #FFFFFF · Champagne Gold #C59B27
+            Deep Rose #BE123C · Slate Charcoal #1F2937 / #374151
+   ========================================================================== */
+
+:root {
+  --blush: #fff7f8;
+  --blush-deep: #fdf0f3;
+  --cream: #ffffff;
+  --gold: #c59b27;
+  --gold-soft: rgba(197, 155, 39, 0.24);
+  --rose: #be123c;
+  --rose-bright: #e11d48;
+  --ink-strong: #1f2937;
+  --ink: #374151;
+  --ink-muted: #6b7280;
+  --hairline: rgba(197, 155, 39, 0.24);
+  --shadow-soft: 0 20px 45px -24px rgba(31, 41, 55, 0.14), 0 4px 14px -6px rgba(190, 18, 60, 0.06);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-serif-bn: "Noto Serif Bengali", "Tiro Bangla", "Playfair Display", Georgia, serif;
+  --font-sans-bn: "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+body {
+  font-family: var(--font-sans-bn);
+  background:
+    radial-gradient(1100px 560px at 50% -8%, #fde8ee 0%, transparent 62%),
+    linear-gradient(180deg, var(--blush) 0%, #fffcfd 48%, var(--blush) 100%);
+  color: var(--ink);
+  letter-spacing: 0;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+}
+
+body.is-locked {
+  overflow: hidden;
+  height: 100svh;
+}
+
+/* Ensure Tailwind's `hidden` always wins over component display rules */
+.hidden {
+  display: none !important;
+}
+
+button {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+button:focus-visible,
+[role="button"]:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+/* ==========================================================================
+   Masked Text Split Helpers — Tuned for Bangla Matra, Kar & Conjuncts
+   ========================================================================== */
+.word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  /* Extra top & bottom clearance so ি, ী, ঁ, ু, ূ, ্র never clip */
+  padding-top: 0.22em;
+  margin-top: -0.22em;
+  padding-bottom: 0.22em;
+  margin-bottom: -0.22em;
+}
+
+.word-inner {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* ==========================================================================
+   Editorial Layout, Hairlines & Bangla Typography Primitives
+   ========================================================================== */
+.section {
+  position: relative;
+  padding: 5.25rem 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding: 7.25rem 2rem;
+  }
+}
+
+.section-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  max-width: 18rem;
+  margin: 0 auto;
+  color: var(--gold);
+  opacity: 0.75;
+}
+
+.section-divider::before,
+.section-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(197, 155, 39, 0.48), transparent);
+}
+
+.section-divider span {
+  font-size: 0.75rem;
+}
+
+.section-head {
+  text-align: center;
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+/* Note: No wide letter-spacing on Bangla text so matra stays connected */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-sans-bn);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #a67f1a;
+}
+
+.section-title {
+  margin-top: 0.55rem;
+  font-family: var(--font-serif-bn);
+  font-weight: 600;
+  font-size: clamp(1.95rem, 6.4vw, 3.1rem);
+  line-height: 1.35;
+  letter-spacing: 0;
+  color: var(--ink-strong);
+}
+
+.section-title em {
+  font-family: "Tiro Bangla", "Noto Serif Bengali", serif;
+  font-style: normal;
+  color: var(--rose);
+  font-weight: 500;
+}
+
+.section-desc {
+  margin-top: 0.8rem;
+  font-size: 1.02rem;
+  line-height: 1.75;
+  color: var(--ink-muted);
+}
+
+.editorial-quote {
+  max-width: 38rem;
+  margin: 0 auto;
+  text-align: center;
+  font-family: "Tiro Bangla", "Noto Serif Bengali", serif;
+  font-size: clamp(1.18rem, 3.8vw, 1.58rem);
+  line-height: 1.75;
+  color: var(--ink-strong);
+}
+
+.btn-classic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.72rem 1.6rem;
+  border-radius: 999px;
+  font-family: var(--font-sans-bn);
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--ink-strong);
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(197, 155, 39, 0.4);
+  box-shadow: 0 8px 22px -12px rgba(31, 41, 55, 0.18);
+  transition: transform 0.3s var(--ease-out), box-shadow 0.3s, border-color 0.3s, color 0.3s;
+}
+
+.btn-classic:hover {
+  transform: translateY(-2px);
+  color: var(--rose);
+  border-color: rgba(190, 18, 60, 0.4);
+  box-shadow: 0 12px 26px -12px rgba(190, 18, 60, 0.25);
+}
+
+.btn-classic:active {
+  transform: scale(0.98);
+}
+
+/* ==========================================================================
+   1. PRE-LOADER — Classic Editorial Seal
+   ========================================================================== */
+#preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.15rem;
+  padding: 2rem;
+  text-align: center;
+  background: radial-gradient(circle at 50% 45%, #ffffff 0%, var(--blush) 58%, #fbe7ed 100%);
+}
+
+#preloader::before {
+  content: "";
+  position: absolute;
+  inset: 1.25rem;
+  border: 1px solid rgba(197, 155, 39, 0.25);
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.preloader-heart {
+  position: relative;
+  width: 8.5rem;
+  height: 8.5rem;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(197, 155, 39, 0.34);
+  box-shadow: 0 18px 40px -16px rgba(190, 18, 60, 0.26);
+  will-change: transform, opacity;
+}
+
+.heart-svg {
+  width: 3.8rem;
+  height: auto;
+  filter: drop-shadow(0 8px 18px rgba(190, 18, 60, 0.28));
+  animation: heartbeat 1.8s ease-in-out infinite;
+  position: relative;
+  z-index: 1;
+}
+
+.ripple {
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 1px solid rgba(197, 155, 39, 0.42);
+  animation: ripple 2.6s var(--ease-out) infinite;
+}
+
+.ripple--late {
+  animation-delay: 1.3s;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.1); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.06); }
+  60% { transform: scale(1); }
+}
+
+@keyframes ripple {
+  0% { transform: scale(0.88); opacity: 0.85; }
+  100% { transform: scale(1.42); opacity: 0; }
+}
+
+/* ==========================================================================
+   Floating Music Toggle
+   ========================================================================== */
+.music-toggle {
+  position: fixed;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  z-index: 50;
+  width: 3rem;
+  height: 3rem;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  color: var(--rose);
+  background: rgba(255, 255, 255, 0.88);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(197, 155, 39, 0.36);
+  box-shadow: 0 10px 28px -10px rgba(31, 41, 55, 0.22);
+  opacity: 0;
+  visibility: hidden;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.music-toggle:hover { transform: scale(1.06); }
+.music-toggle:active { transform: scale(0.94); }
+.music-toggle .icon-muted { width: 1.2rem; height: 1.2rem; display: none; }
+.music-toggle .eq { display: flex; align-items: flex-end; gap: 2.5px; height: 14px; }
+.music-toggle .eq i {
+  display: block;
+  width: 2.5px;
+  height: 100%;
+  border-radius: 2px;
+  background: currentColor;
+  transform-origin: bottom;
+  animation: eq 1s ease-in-out infinite;
+}
+.music-toggle .eq i:nth-child(2) { animation-delay: -0.4s; }
+.music-toggle .eq i:nth-child(3) { animation-delay: -0.7s; }
+.music-toggle .eq i:nth-child(4) { animation-delay: -0.2s; }
+.music-toggle:not(.is-playing) .eq { display: none; }
+.music-toggle:not(.is-playing) .icon-muted { display: block; }
+
+@keyframes eq {
+  0%, 100% { transform: scaleY(0.28); }
+  50% { transform: scaleY(1); }
+}
+
+/* ==========================================================================
+   Falling Rose Petals Canvas
+   ========================================================================== */
+#petals {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   2. HERO — Editorial Modern Classic Bangla Frame
+   ========================================================================== */
+.hero-frame {
+  position: relative;
+  width: 100%;
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 3rem 1.15rem 5.5rem;
+}
+
+@media (min-width: 640px) {
+  .hero-frame {
+    padding: 4.5rem 3rem 6rem;
+    border: 1px solid var(--hairline);
+    border-radius: 6px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0.22) 100%);
+    box-shadow: 0 30px 70px -45px rgba(190, 18, 60, 0.18);
+  }
+}
+
+.hero-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 36rem;
+  height: 36rem;
+  max-width: 120vw;
+  max-height: 120vw;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(253, 226, 234, 0.65) 0%, rgba(255, 247, 248, 0) 70%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.hero-name {
+  margin-top: 1.25rem;
+  font-family: var(--font-serif-bn);
+  font-weight: 600;
+  font-size: clamp(2.35rem, 8.6vw, 4.9rem);
+  line-height: 1.28;
+  letter-spacing: 0;
+  color: var(--ink-strong);
+}
+
+.hero-name .hero-name-first {
+  display: block;
+}
+
+.hero-name .hero-name-last {
+  display: block;
+  margin-top: 0.08em;
+  font-family: "Tiro Bangla", "Noto Serif Bengali", serif;
+  font-weight: 500;
+  color: var(--rose);
+}
+
+.hero-rule {
+  width: min(190px, 46vw);
+  height: 1px;
+  margin: 1.65rem auto 0;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  transform-origin: center;
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: max(1.4rem, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+}
+
+.mouse {
+  width: 20px;
+  height: 33px;
+  border: 1px solid rgba(55, 65, 81, 0.35);
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  padding-top: 6px;
+}
+
+.mouse-dot {
+  width: 2.5px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--rose);
+  animation: scrollDot 1.8s var(--ease-out) infinite;
+}
+
+@keyframes scrollDot {
+  0% { transform: translateY(0); opacity: 1; }
+  70% { transform: translateY(11px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+
+/* ==========================================================================
+   3. OUR JOURNEY — Dual Live Milestone Showcase & Timeline
+   ========================================================================== */
+.journey-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+  max-width: 58rem;
+  margin: 3rem auto 0;
+}
+
+@media (min-width: 820px) {
+  .journey-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.25rem;
+  }
+}
+
+.milestone-card {
+  position: relative;
+  padding: 2.1rem 1.4rem 1.9rem;
+  border-radius: 8px;
+  background: var(--cream);
+  border: 1px solid var(--hairline);
+  box-shadow: var(--shadow-soft);
+  text-align: center;
+  overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  .milestone-card {
+    padding: 2.5rem 2rem 2.25rem;
+  }
+}
+
+.milestone-card::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(197, 155, 39, 0.12);
+  border-radius: 5px;
+  pointer-events: none;
+}
+
+.milestone-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.95rem;
+  border-radius: 999px;
+  font-family: var(--font-sans-bn);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #a67f1a;
+  background: rgba(197, 155, 39, 0.09);
+  border: 1px solid rgba(197, 155, 39, 0.24);
+}
+
+.milestone-title {
+  margin-top: 0.95rem;
+  font-family: var(--font-serif-bn);
+  font-size: clamp(1.45rem, 4.3vw, 1.9rem);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink-strong);
+}
+
+.milestone-date {
+  margin-top: 0.35rem;
+  font-family: var(--font-sans-bn);
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--rose);
+}
+
+.milestone-summary {
+  margin-top: 0.4rem;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+.counter-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.55rem;
+  margin-top: 1.45rem;
+}
+
+@media (min-width: 640px) {
+  .counter-row {
+    gap: 0.75rem;
+  }
+}
+
+.count-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 0.25rem;
+  border-radius: 6px;
+  background: var(--blush);
+  border: 1px solid rgba(197, 155, 39, 0.18);
+}
+
+.count-num {
+  font-family: var(--font-serif-bn);
+  font-size: clamp(1.4rem, 5vw, 2.05rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--ink-strong);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.count-label {
+  margin-top: 0.32rem;
+  font-family: var(--font-sans-bn);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.milestone-note {
+  margin-top: 1.4rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid rgba(197, 155, 39, 0.16);
+  font-family: "Tiro Bangla", "Noto Serif Bengali", serif;
+  font-size: 0.98rem;
+  line-height: 1.75;
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   4. VIRTUAL BIRTHDAY CAKE
+   ========================================================================== */
+.cake-card {
+  max-width: 31rem;
+  margin: 2.5rem auto 0;
+  padding: 2.5rem 1.5rem 2.25rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--hairline);
+  box-shadow: var(--shadow-soft);
+}
+
+.cake-btn {
+  display: block;
+  width: 100%;
+  max-width: 280px;
+  margin: 0 auto;
+  cursor: pointer;
+  filter: drop-shadow(0 20px 26px rgba(190, 18, 60, 0.1));
+  transition: transform 0.4s var(--ease-out);
+}
+
+.cake-btn:hover { transform: translateY(-4px); }
+.cake-btn:active { transform: scale(0.98); }
+.cake-btn.is-out { cursor: default; }
+
+.flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: flicker 1.3s ease-in-out infinite alternate;
+}
+
+.flame-inner { animation-duration: 0.9s; }
+
+.flame-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes flicker {
+  0% { transform: scale(1, 1) skewX(0deg); }
+  25% { transform: scale(0.92, 1.08) skewX(2deg); }
+  50% { transform: scale(1.05, 0.95) skewX(-2deg); }
+  75% { transform: scale(0.96, 1.05) skewX(1deg); }
+  100% { transform: scale(1, 1.02) skewX(-1deg); }
+}
+
+@keyframes glow {
+  from { opacity: 0.75; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1.08); }
+}
+
+.smoke circle {
+  fill: #d1d5db;
+  opacity: 0;
+}
+
+/* ==========================================================================
+   5. EDITORIAL POLAROID GALLERY (3D Flip + Portrait Framing)
+   ========================================================================== */
+.polaroid-wrap {
+  will-change: transform, opacity;
+}
+
+.polaroid {
+  perspective: 1400px;
+  cursor: pointer;
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 0.55s var(--ease-out);
+}
+
+@media (hover: hover) {
+  .polaroid:hover {
+    transform: rotate(0deg) translateY(-6px);
+  }
+}
+
+.flip-inner {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.82s var(--ease-out);
+  will-change: transform;
+}
+
+.polaroid.is-flipped .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  background: var(--cream);
+  border-radius: 6px;
+  border: 1px solid rgba(197, 155, 39, 0.22);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03), 0 20px 38px -20px rgba(31, 41, 55, 0.26);
+}
+
+.flip-front {
+  position: relative;
+  padding: 0.75rem 0.75rem 0;
+}
+
+.flip-front .photo {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--blush-deep);
+}
+
+.flip-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.7s var(--ease-out);
+}
+
+@media (hover: hover) {
+  .polaroid:hover .flip-front img {
+    transform: scale(1.03);
+  }
+}
+
+.flip-front .meta {
+  padding: 0.85rem 0.4rem 1.05rem;
+  text-align: center;
+}
+
+.flip-front .caption {
+  font-family: var(--font-serif-bn);
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.38;
+  color: var(--ink-strong);
+}
+
+.flip-front .subdate {
+  margin-top: 0.2rem;
+  font-family: var(--font-sans-bn);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.flip-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 1.6rem 1.35rem;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(253, 226, 234, 0.55), transparent 62%),
+    var(--cream);
+}
+
+.flip-back::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(197, 155, 39, 0.18);
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.back-ornament {
+  color: var(--gold);
+  font-size: 0.85rem;
+}
+
+.back-date {
+  font-family: var(--font-sans-bn);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--rose);
+}
+
+.back-title {
+  font-family: var(--font-serif-bn);
+  font-size: 1.18rem;
+  font-weight: 600;
+  line-height: 1.38;
+  color: var(--ink-strong);
+}
+
+.back-note {
+  font-family: var(--font-sans-bn);
+  font-size: 0.96rem;
+  line-height: 1.75;
+  color: var(--ink);
+  max-width: 24ch;
+}
+
+.back-hint {
+  margin-top: 0.45rem;
+  font-size: 0.76rem;
+  color: rgba(107, 114, 128, 0.72);
+}
+
+/* ==========================================================================
+   6. DIGITAL ENVELOPE & LOVE LETTER
+   ========================================================================== */
+.envelope {
+  position: relative;
+  display: block;
+  width: min(330px, 84vw);
+  aspect-ratio: 3 / 2;
+  perspective: 900px;
+  cursor: pointer;
+  filter: drop-shadow(0 24px 32px rgba(31, 41, 55, 0.14));
+  transition: transform 0.4s var(--ease-out);
+}
+
+.envelope:hover {
+  transform: translateY(-4px);
+}
+
+.envelope > span {
+  position: absolute;
+  display: block;
+}
+
+.env-back {
+  inset: 0;
+  z-index: 0;
+  border-radius: 6px;
+  background: #ead2d8;
+}
+
+.env-letter {
+  left: 6%;
+  right: 6%;
+  top: 6%;
+  bottom: 6%;
+  z-index: 2;
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 10%;
+  border-radius: 4px;
+  background: #ffffff;
+  border: 1px solid rgba(197, 155, 39, 0.28);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.env-pocket {
+  inset: 0;
+  z-index: 3;
+}
+
+.env-left {
+  background: #f6e4e8;
+  clip-path: polygon(0 0, 52% 56%, 0 100%);
+  border-radius: 6px 0 0 6px;
+}
+
+.env-right {
+  background: #f6e4e8;
+  clip-path: polygon(100% 0, 48% 56%, 100% 100%);
+  border-radius: 0 6px 6px 0;
+}
+
+.env-bottom {
+  background: #fbf0f3;
+  clip-path: polygon(0 100%, 50% 46%, 100% 100%);
+  border-radius: 0 0 6px 6px;
+}
+
+.env-flap {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 58%;
+  z-index: 4;
+  background: linear-gradient(180deg, #f1d9df, #f7e7eb);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  border-radius: 6px 6px 0 0;
+  transform-origin: 50% 0%;
+  will-change: transform;
+}
+
+.env-seal {
+  top: 58%;
+  left: 50%;
+  z-index: 5;
+  width: 2.85rem;
+  height: 2.85rem;
+  margin: -1.425rem 0 0 -1.425rem;
+  display: grid !important;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #e11d48, #9f1239 75%);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 6px 14px rgba(159, 18, 57, 0.35), inset 0 -2px 4px rgba(0, 0, 0, 0.2);
+  animation: sealPulse 2.4s ease-in-out infinite;
+}
+
+.env-seal svg {
+  width: 1.05rem;
+  height: auto;
+}
+
+@keyframes sealPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+.letter-paper {
+  position: relative;
+  max-width: 42rem;
+  margin: 2.5rem auto 0;
+  padding: 2.5rem 1.5rem;
+  border-radius: 8px;
+  background: var(--cream);
+  border: 1px solid var(--hairline);
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+}
+
+@media (min-width: 640px) {
+  .letter-paper {
+    padding: 3.5rem 3.25rem;
+  }
+}
+
+.letter-paper::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgba(197, 155, 39, 0.16);
+  border-radius: 5px;
+  pointer-events: none;
+}
+
+.letter-body {
+  white-space: pre-line;
+  font-family: var(--font-sans-bn);
+  font-size: 1.06rem;
+  line-height: 2.05;
+  color: var(--ink);
+  min-height: 7rem;
+}
+
+.caret {
+  display: inline-block;
+  width: 1.5px;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: var(--rose);
+  animation: blink 0.9s steps(1) infinite;
+}
+
+.caret.is-done {
+  display: none;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* ==========================================================================
+   Footer Heart Button
+   ========================================================================== */
+.love-burst {
+  width: 3.85rem;
+  height: 3.85rem;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--rose);
+  background: #ffffff;
+  border: 1px solid var(--hairline);
+  box-shadow: 0 14px 28px -14px rgba(190, 18, 60, 0.35);
+  transition: transform 0.3s var(--ease-out);
+}
+
+.love-burst svg {
+  width: 1.5rem;
+  animation: heartbeat 1.8s ease-in-out infinite;
+}
+
+.love-burst:hover { transform: scale(1.08); }
+.love-burst:active { transform: scale(0.92); }
+
+/* ==========================================================================
+   Accessibility — Reduced Motion
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
