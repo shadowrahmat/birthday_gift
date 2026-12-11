@@ -501,6 +501,81 @@ function initStoryTimeline() {
   const nodes = $$(".story-node", timeline);
   const acts = $$("[data-story-act]", timeline);
   const chips = $$("[data-act-chip]");
+  const cinema = {
+    imageA: $("#story-cinema-image-a"),
+    imageB: $("#story-cinema-image-b"),
+    kicker: $("#story-cinema-kicker"),
+    title: $("#story-cinema-title"),
+    date: $("#story-cinema-date"),
+    index: $(".story-cinema-index"),
+  };
+  const cinemaScenes = {
+    "act-met": {
+      image: "asset/ChatGPT-Image-Jul-10-2026-06_43_19-PM.webp",
+      alt: "আমাদের গল্পের শুরুর স্মৃতি",
+      kicker: "অধ্যায় ০১ · প্রথম দেখা",
+      title: "একটি গল্পের শুরু",
+      date: "৪ সেপ্টেম্বর, ২০২৫",
+      index: "০১ — ০৩",
+    },
+    "act-married": {
+      image: "asset/IMG-20260703-WA0001.webp",
+      alt: "বিয়ের দিনে লাল ঘোমটার আড়ালে",
+      kicker: "অধ্যায় ০২ · শুভ পরিণয়",
+      title: "সেদিন থেকে আমরা",
+      date: "৩ জুলাই, ২০২৬",
+      index: "০২ — ০৩",
+    },
+    "act-moments": {
+      image: "asset/IMG_20261024_171223.webp",
+      alt: "নদীর তীরে একসাথে কাটানো বিকেল",
+      kicker: "অধ্যায় ০৩ · প্রিয় প্রহর",
+      title: "ছোট ছোট সুখের দিন",
+      date: "২৪ অক্টোবর, ২০২৬",
+      index: "০৩ — ০৩",
+    },
+  };
+
+  let cinemaShowingA = true;
+  let cinemaTimeline = null;
+  const showCinemaScene = (key) => {
+    const scene = cinemaScenes[key];
+    if (!scene || !cinema.imageA || !cinema.imageB) return;
+    const incoming = cinemaShowingA ? cinema.imageB : cinema.imageA;
+    const outgoing = cinemaShowingA ? cinema.imageA : cinema.imageB;
+    incoming.src = scene.image;
+    incoming.alt = scene.alt;
+    if (cinemaTimeline) cinemaTimeline.kill();
+    if (hasGSAP) gsap.killTweensOf([incoming, outgoing]);
+    [cinema.kicker, cinema.title, cinema.date, cinema.index].forEach((el) => {
+      if (el) el.classList.add("is-changing");
+    });
+
+    if (hasGSAP && !reduceMotion) {
+      gsap.set(incoming, { opacity: 0, scale: 1.07 });
+      cinemaTimeline = gsap.timeline({
+        onComplete: () => {
+          outgoing.classList.remove("is-current");
+          incoming.classList.add("is-current");
+        },
+      })
+        .to(outgoing, { opacity: 0, scale: 0.99, duration: 0.55, ease: "power2.inOut" }, 0)
+        .to(incoming, { opacity: 1, scale: 1, duration: 0.9, ease: "power3.out" }, 0.08);
+      cinemaShowingA = !cinemaShowingA;
+    } else {
+      outgoing.classList.remove("is-current");
+      incoming.classList.add("is-current");
+      cinemaShowingA = !cinemaShowingA;
+    }
+
+    if (cinema.kicker) cinema.kicker.textContent = scene.kicker;
+    if (cinema.title) cinema.title.textContent = scene.title;
+    if (cinema.date) cinema.date.textContent = scene.date;
+    if (cinema.index) cinema.index.textContent = scene.index;
+    [cinema.kicker, cinema.title, cinema.date, cinema.index].forEach((el) => {
+      if (el) requestAnimationFrame(() => el.classList.remove("is-changing"));
+    });
+  };
 
   // A. Golden Destiny Thread + Traveling Glowing Spark Orb (synchronized scrub)
   if (timeline && track && threadFill) {
@@ -548,35 +623,50 @@ function initStoryTimeline() {
       onEnter: () => {
         act.classList.add("is-in-focus");
         setActChip(key);
+        showCinemaScene(key);
       },
       onEnterBack: () => {
         act.classList.add("is-in-focus");
         setActChip(key);
+        showCinemaScene(key);
       },
       onLeave: () => act.classList.remove("is-in-focus"),
       onLeaveBack: () => act.classList.remove("is-in-focus"),
     });
 
-    // Smooth scroll-scrubbed scale & depth glide on each Bento card & diary panel
+    // Chapter one reads as one continuous scene: each story panel enters
+    // from the right as the reader scrolls through the same section.
     const panels = $$(".story-card--modern, .story-side-quote--modern", act);
     panels.forEach((panel, idx) => {
       gsap.fromTo(
         panel,
-        { opacity: 0.18, y: 46, scale: 0.96 },
+        { opacity: 0, x: 110, y: 18 },
         {
           opacity: 1,
+          x: 0,
           y: 0,
-          scale: 1,
           ease: "power2.out",
           force3D: true,
           scrollTrigger: {
-            trigger: panel,
-            start: `top ${94 - idx * 3}%`,
-            end: "top 58%",
+            trigger: act,
+            start: idx === 0 ? "top 78%" : "top 55%",
+            end: idx === 0 ? "top 38%" : "bottom 58%",
             scrub: 0.55,
           },
         }
       );
+    });
+
+    // The wedding triptych joins the same right-to-left chapter reveal.
+    const photos = $(".triptych", act);
+    if (photos) gsap.fromTo(photos, { opacity: 0, x: 110 }, {
+      opacity: 1, x: 0, ease: "power2.out", force3D: true,
+      scrollTrigger: {
+        trigger: act,
+        start: "top 62%",
+        end: "bottom 58%",
+        scrub: 0.55,
+      },
     });
   });
 
@@ -1601,7 +1691,45 @@ function initPetals() {
 function initScrollAnimations() {
   if (!hasGSAP || !window.ScrollTrigger || reduceMotion) return;
 
-  // A. Masked Word-by-Word Reveal on Headings & Story Act Titles
+  // A. Give each chapter a cinematic arrival and a quiet visual handoff.
+  // Keep this to transforms/opacity so the native layout remains stable.
+  $$('[data-chapter-section]').forEach((section) => {
+    const head = $('.section-head', section);
+    if (head && section.id !== 'hero') {
+      gsap.fromTo(head,
+        { y: 34, opacity: 0 },
+        { y: 0, opacity: 1, ease: 'power2.out', scrollTrigger: {
+          trigger: head, start: 'top 88%', end: 'top 58%', scrub: 0.55,
+        } }
+      );
+    }
+  });
+
+  $$('.section-divider').forEach((divider) => {
+    const ornament = $('span', divider);
+    gsap.fromTo(divider,
+      { opacity: 0.15, scaleX: 0.55 },
+      { opacity: 0.78, scaleX: 1, ease: 'none', scrollTrigger: {
+        trigger: divider, start: 'top 94%', end: 'top 68%', scrub: 0.5,
+      } }
+    );
+    if (ornament) gsap.fromTo(ornament, { rotation: -45, scale: 0.65 }, {
+      rotation: 0, scale: 1, ease: 'none', scrollTrigger: {
+        trigger: divider, start: 'top 94%', end: 'top 68%', scrub: 0.5,
+      }
+    });
+  });
+
+  // The final promise card settles into view like the closing page of a book.
+  const promise = $('.promise-card');
+  if (promise) gsap.fromTo(promise,
+    { y: 70, scale: 0.96, opacity: 0 },
+    { y: 0, scale: 1, opacity: 1, ease: 'power2.out', scrollTrigger: {
+      trigger: promise, start: 'top 92%', end: 'top 48%', scrub: 0.65,
+    } }
+  );
+
+  // B. Masked Word-by-Word Reveal on Headings & Story Act Titles
   $$('[data-split="words"]').forEach((el) => {
     const words = $$(".word-inner", el);
     if (!words.length) return;
@@ -1623,7 +1751,7 @@ function initScrollAnimations() {
     );
   });
 
-  // B. Eyebrows, Descriptions & Filter Tabs
+  // C. Eyebrows, Descriptions & Filter Tabs
   $$(".reveal-fade").forEach((el) => {
     gsap.fromTo(
       el,
@@ -1642,8 +1770,8 @@ function initScrollAnimations() {
     );
   });
 
-  // C. Story Cards, Love Deck, Cake Card, Envelope & Promise Card
-  ScrollTrigger.batch(".reveal-card", {
+  // D. Story Cards, Love Deck, Cake Card, Cake Ambience & Envelope
+  ScrollTrigger.batch(".reveal-card:not(.promise-card)", {
     start: "top 88%",
     once: true,
     onEnter: (batch) => {
@@ -1662,7 +1790,28 @@ function initScrollAnimations() {
     },
   });
 
-  // D. Polaroid Gallery Cards — Staggered Gentle Fade-Up
+  $$('.vignette-card').forEach((card, index) => {
+    gsap.fromTo(card, { y: 38, opacity: 0 }, {
+      y: 0, opacity: 1, ease: 'power2.out',
+      scrollTrigger: {
+        trigger: card,
+        start: 'top 88%',
+        end: 'top 58%',
+        scrub: 0.5,
+      },
+      delay: index * 0.04,
+    });
+  });
+
+  // Birthday climax: warm light grows as the cake reaches the reading focus.
+  const candleGlow = $('#candle-ambience');
+  if (candleGlow) gsap.fromTo(candleGlow, { scale: 0.72, opacity: 0.25 }, {
+    scale: 1.08, opacity: 0.9, ease: 'none', scrollTrigger: {
+      trigger: '#cake', start: 'top 82%', end: 'center center', scrub: 0.7,
+    }
+  });
+
+  // E. Polaroid Gallery Cards — Staggered Gentle Fade-Up
   const visiblePolaroids = $$(".polaroid-wrap:not(.hidden)");
   gsap.set(visiblePolaroids, { opacity: 0, y: 44 });
   ScrollTrigger.batch(visiblePolaroids, {
@@ -1680,7 +1829,7 @@ function initScrollAnimations() {
     },
   });
 
-  // E. Subtle GPU-only Parallax Motion
+  // F. Subtle GPU-only Parallax Motion
   $$("[data-parallax]").forEach((el) => {
     const amount = Number(el.dataset.parallax) || -14;
     gsap.fromTo(
