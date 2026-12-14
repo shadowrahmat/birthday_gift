@@ -352,7 +352,10 @@ function initPreloader() {
     if (!hasGSAP || reduceMotion) {
       preloader.remove();
       document.body.classList.remove("is-locked");
+      document.documentElement.classList.add("snap-css-only");
       $("#chapter-nav").classList.add("is-visible");
+      const snapDots = $("#snap-dots");
+      if (snapDots) snapDots.classList.add("is-visible");
       showMusicToggle();
       return;
     }
@@ -370,6 +373,8 @@ function initPreloader() {
       .add(() => {
         document.body.classList.remove("is-locked");
         $("#chapter-nav").classList.add("is-visible");
+        const snapDots = $("#snap-dots");
+        if (snapDots) snapDots.classList.add("is-visible");
         ScrollTrigger.refresh();
         playHeroIntro();
         showMusicToggle();
@@ -411,12 +416,17 @@ function playHeroIntro() {
 function initChapterNav() {
   const progressEl = $("#scroll-progress");
   const pills = $$(".chapter-pill");
+  const dots = $$(".snap-dot");
   const sections = $$("[data-chapter-section]");
 
   const setActive = (key) => {
     pills.forEach((p) => {
       const match = p.dataset.chapter === key;
       p.classList.toggle("is-active", match);
+    });
+    dots.forEach((d) => {
+      const match = d.dataset.chapter === key;
+      d.classList.toggle("is-active", match);
     });
   };
 
@@ -474,7 +484,7 @@ function splitScrollLitWords(el) {
 }
 
 function initStoryTimeline() {
-  // Interactive Lightbox triggers on Triptych & Vignette cards inside Chapter 1
+  // Interactive Lightbox triggers on Triptych, Vignette & Curated Memory cards inside Chapter 1
   $$("[data-open-memory]").forEach((el) => {
     const idx = Number(el.dataset.openMemory);
     if (Number.isNaN(idx)) return;
@@ -486,6 +496,14 @@ function initStoryTimeline() {
       }
     });
   });
+
+  const openAllBtn = $("#open-all-memories");
+  if (openAllBtn) {
+    openAllBtn.addEventListener("click", () => {
+      currentVisibleIndices = CONFIG.memories.map((_, idx) => idx);
+      openLightboxForMemory(0);
+    });
+  }
 
   // Prepare scroll-illuminated quotes (fallback to full opacity if reduced motion / no GSAP)
   const litQuotes = $$("[data-scroll-lit]");
@@ -1077,6 +1095,10 @@ function updateVisibleIndices() {
 
 function renderGallery() {
   const gallery = $("#gallery");
+  if (!gallery) {
+    currentVisibleIndices = CONFIG.memories.map((_, idx) => idx);
+    return;
+  }
   const filterTabs = $$("#gallery-filters .filter-tab");
   const tilts = ["-1.4deg", "1.1deg", "-0.8deg", "1.3deg", "-1.1deg", "0.9deg"];
 
@@ -1691,41 +1713,108 @@ function initPetals() {
 function initScrollAnimations() {
   if (!hasGSAP || !window.ScrollTrigger || reduceMotion) return;
 
-  // A. Give each chapter a cinematic arrival and a quiet visual handoff.
-  // Keep this to transforms/opacity so the native layout remains stable.
+  // A. Directional Full-Screen Snap & Cinematic Section Arrival / Handoff
+  const heroShell = $("#hero .hero-shell");
+  if (heroShell) {
+    gsap.fromTo(
+      heroShell,
+      { y: 0, scale: 1, opacity: 1 },
+      {
+        y: -46,
+        scale: 0.968,
+        opacity: 0.28,
+        ease: "none",
+        scrollTrigger: {
+          trigger: "#hero",
+          start: "top top",
+          end: "bottom top",
+          scrub: 0.45,
+        },
+      }
+    );
+  }
+
+  // Smooth directional boundary snapping between the 4 full-screen chapters
+  // (#hero <-> #story, #story end <-> #cake, #cake <-> #letter) without trapping inner reading.
+  ["#story", "#cake", "#letter"].forEach((sel) => {
+    const sec = $(sel);
+    if (!sec) return;
+    ScrollTrigger.create({
+      trigger: sec,
+      start: "top bottom",
+      end: "top top",
+      snap: {
+        snapTo: [0, 1],
+        duration: { min: 0.3, max: 0.65 },
+        delay: 0.05,
+        ease: "power2.inOut",
+        directional: true,
+      },
+    });
+  });
+
+  // Full-screen stage fade + slide-in + gentle depth settle on #cake and #letter
+  $$(".snap-stage").forEach((stage) => {
+    const parentSec = stage.closest(".snap-section");
+    gsap.fromTo(
+      stage,
+      { opacity: 0, y: 54, scale: 0.972 },
+      {
+        opacity: 1,
+        y: 0,
+        scale: 1,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: parentSec || stage,
+          start: "top 86%",
+          end: "top 24%",
+          scrub: 0.5,
+        },
+      }
+    );
+  });
+
+  // Give each chapter heading a cinematic arrival
   $$('[data-chapter-section]').forEach((section) => {
     const head = $('.section-head', section);
     if (head && section.id !== 'hero') {
       gsap.fromTo(head,
         { y: 34, opacity: 0 },
         { y: 0, opacity: 1, ease: 'power2.out', scrollTrigger: {
-          trigger: head, start: 'top 88%', end: 'top 58%', scrub: 0.55,
+          trigger: head, start: 'top 88%', end: 'top 56%', scrub: 0.5,
         } }
       );
     }
   });
 
-  $$('.section-divider').forEach((divider) => {
-    const ornament = $('span', divider);
-    gsap.fromTo(divider,
-      { opacity: 0.15, scaleX: 0.55 },
-      { opacity: 0.78, scaleX: 1, ease: 'none', scrollTrigger: {
-        trigger: divider, start: 'top 94%', end: 'top 68%', scrub: 0.5,
-      } }
-    );
-    if (ornament) gsap.fromTo(ornament, { rotation: -45, scale: 0.65 }, {
-      rotation: 0, scale: 1, ease: 'none', scrollTrigger: {
-        trigger: divider, start: 'top 94%', end: 'top 68%', scrub: 0.5,
+  // Curated Memory Strip staggered entrance inside Chapter 1 (#story)
+  const curatedThumbs = $$(".curated-thumb");
+  if (curatedThumbs.length) {
+    gsap.fromTo(
+      curatedThumbs,
+      { opacity: 0, y: 28, scale: 0.95 },
+      {
+        opacity: 1,
+        y: 0,
+        scale: 1,
+        duration: 0.75,
+        stagger: 0.09,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: ".curated-memories",
+          start: "top 86%",
+          once: true,
+        },
       }
-    });
-  });
+    );
+  }
 
-  // The final promise card settles into view like the closing page of a book.
+  // The merged promise card settles into view inside the closing chapter.
   const promise = $('.promise-card');
   if (promise) gsap.fromTo(promise,
-    { y: 70, scale: 0.96, opacity: 0 },
+    { y: 44, scale: 0.97, opacity: 0 },
     { y: 0, scale: 1, opacity: 1, ease: 'power2.out', scrollTrigger: {
-      trigger: promise, start: 'top 92%', end: 'top 48%', scrub: 0.65,
+      trigger: promise, start: 'top 94%', end: 'top 62%', scrub: 0.55,
     } }
   );
 
@@ -1811,23 +1900,25 @@ function initScrollAnimations() {
     }
   });
 
-  // E. Polaroid Gallery Cards — Staggered Gentle Fade-Up
+  // E. Polaroid Gallery Cards — Staggered Gentle Fade-Up (if gallery exists)
   const visiblePolaroids = $$(".polaroid-wrap:not(.hidden)");
-  gsap.set(visiblePolaroids, { opacity: 0, y: 44 });
-  ScrollTrigger.batch(visiblePolaroids, {
-    start: "top 91%",
-    once: true,
-    onEnter: (batch) => {
-      gsap.to(batch, {
-        opacity: 1,
-        y: 0,
-        duration: 0.9,
-        stagger: 0.1,
-        ease: "power3.out",
-        overwrite: "auto",
-      });
-    },
-  });
+  if (visiblePolaroids.length) {
+    gsap.set(visiblePolaroids, { opacity: 0, y: 44 });
+    ScrollTrigger.batch(visiblePolaroids, {
+      start: "top 91%",
+      once: true,
+      onEnter: (batch) => {
+        gsap.to(batch, {
+          opacity: 1,
+          y: 0,
+          duration: 0.9,
+          stagger: 0.1,
+          ease: "power3.out",
+          overwrite: "auto",
+        });
+      },
+    });
+  }
 
   // F. Subtle GPU-only Parallax Motion
   $$("[data-parallax]").forEach((el) => {

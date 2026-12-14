@@ -2155,12 +2155,276 @@ a:focus-visible {
 }
 
 @media (max-width: 640px) {
-  .section { padding: 5.25rem 1.1rem; }
-  .hero-shell { padding: 3.5rem 0.25rem 5.5rem; }
+  .section { padding: 4.5rem 1.1rem; }
+  .hero-shell { padding: 3.25rem 0.25rem 4.75rem; }
   .hero-arch-wrap { width: min(275px, 72vw); }
   .section-title { font-size: clamp(2rem, 9vw, 2.75rem); }
-  .story-act { margin-bottom: 6rem; }
+  .story-act { margin-bottom: 3.5rem; }
   .story-card { padding: 1.65rem 1.15rem; }
-  .story-timeline { margin-top: 2.6rem; }
-  .story-side-quote--modern { padding: 1.8rem 1.3rem; }
+  .story-timeline { margin-top: 2.2rem; }
+  .story-side-quote--modern { padding: 1.65rem 1.25rem; }
+}
+
+/* ==========================================================================
+   4-Section Full-Screen Snap & Cinematic Scroll Architecture
+   ========================================================================== */
+html.snap-css-only {
+  scroll-snap-type: y proximity;
+}
+
+html.snap-css-only:has(body.is-locked),
+html.snap-css-only:has(body.lightbox-open) {
+  scroll-snap-type: none;
+}
+
+.snap-section {
+  min-height: 100svh;
+  scroll-snap-align: start;
+  border-top: 1px solid rgba(142, 112, 64, 0.12);
+}
+
+#hero.snap-section {
+  border-top: 0;
+}
+
+.snap-section--strict {
+  scroll-snap-stop: always;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.snap-stage {
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+  will-change: transform, opacity;
+}
+
+/* Streamlined 4-section vertical rhythm */
+#cake.snap-section {
+  padding-top: 5.25rem;
+  padding-bottom: 4.5rem;
+}
+
+#letter.letter-promise-section {
+  padding-top: 5.5rem;
+  padding-bottom: 4.5rem;
+  background:
+    radial-gradient(760px 420px at 50% 0%, rgba(244, 178, 194, 0.16) 0%, transparent 70%),
+    linear-gradient(180deg, rgba(255, 247, 248, 0.55) 0%, #fffdfb 100%);
+}
+
+#story.snap-section {
+  padding-top: 5.5rem;
+  padding-bottom: 5.5rem;
+}
+
+@media (min-width: 1100px) {
+  #story .story-act {
+    margin-bottom: 5rem;
+  }
+  #story .story-act:last-child {
+    margin-bottom: 1rem;
+  }
+}
+
+#act-met,
+#act-married,
+#act-moments {
+  scroll-margin-top: 5.25rem;
+}
+
+/* Floating Right-Side Section Snap Dots */
+.snap-dots {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  top: 50%;
+  transform: translateY(-50%) translateX(14px);
+  z-index: 44;
+  display: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.65rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.45s var(--ease-out), transform 0.45s var(--ease-out), visibility 0.45s;
+}
+
+@media (min-width: 768px) {
+  .snap-dots {
+    display: flex;
+  }
+}
+
+.snap-dots.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-50%) translateX(0);
+}
+
+.snap-dot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.55rem;
+  padding: 0.2rem;
+  text-decoration: none;
+}
+
+.snap-dot::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(142, 112, 64, 0.34);
+  border: 1px solid rgba(255, 253, 251, 0.85);
+  transition: height 0.32s var(--ease-out), background 0.32s var(--ease-out), transform 0.32s var(--ease-out);
+}
+
+.snap-dot:hover::after {
+  background: var(--gold);
+  transform: scale(1.18);
+}
+
+.snap-dot.is-active::after {
+  height: 24px;
+  background: var(--rose);
+}
+
+.snap-dot span {
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-strong);
+  background: rgba(255, 253, 251, 0.94);
+  border: 1px solid rgba(142, 112, 64, 0.2);
+  box-shadow: 0 8px 20px -12px rgba(41, 37, 34, 0.32);
+  opacity: 0;
+  transform: translateX(6px);
+  pointer-events: none;
+  white-space: nowrap;
+  transition: opacity 0.24s var(--ease-out), transform 0.24s var(--ease-out);
+}
+
+.snap-dot:hover span,
+.snap-dot:focus-visible span {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Curated Memory Photo Strip inside Chapter 1 (#story) */
+.curated-memories {
+  margin-top: 2.25rem;
+  padding-top: 1.85rem;
+  border-top: 1px solid rgba(142, 112, 64, 0.18);
+}
+
+.curated-memories-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.85rem;
+  margin-bottom: 1.15rem;
+}
+
+.curated-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .curated-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+}
+
+.curated-thumb {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 6px;
+  border: 1px solid rgba(142, 112, 64, 0.22);
+  background: #2b2322;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 16px 34px -24px rgba(41, 37, 34, 0.55);
+  transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
+}
+
+.curated-thumb:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 22px 40px -22px rgba(41, 37, 34, 0.65);
+}
+
+.curated-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.curated-thumb:hover img {
+  transform: scale(1.06);
+}
+
+.curated-meta {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 1.6rem 0.65rem 0.55rem;
+  background: linear-gradient(180deg, transparent 0%, rgba(20, 16, 15, 0.82) 100%);
+  color: #fffdfb;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.curated-meta strong {
+  font-family: var(--font-serif-bn);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.curated-meta em {
+  font-style: normal;
+  font-size: 0.68rem;
+  color: rgba(255, 253, 251, 0.78);
+}
+
+/* Merged Forever Promise Card inside Section 4 (#letter) */
+.promise-merged {
+  margin-top: 2.75rem;
+}
+
+.promise-card--compact {
+  max-width: 44rem;
+  padding: 2.1rem 1.35rem 1.9rem;
+}
+
+@media (min-width: 640px) {
+  .promise-card--compact {
+    padding: 2.5rem 2.6rem 2.25rem;
+  }
+}
+
+.promise-pillars--compact {
+  margin-top: 1.45rem;
+  padding-top: 1.25rem;
+  gap: 0.75rem;
+}
+
+.promise-pillars--compact .promise-pillar {
+  padding: 0.75rem 0.65rem;
 }
